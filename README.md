@@ -21,8 +21,11 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+python -m ipykernel install --prefix "$VIRTUAL_ENV" --name chapter2-ml --display-name "Chapter 2 ML (.venv)"
 python -m jupyter lab notebooks/chapter2_statistics_of_ml.ipynb
 ```
+
+`ipykernel install` 会在当前 project venv 内创建独立 kernelspec，并把项目 `.venv` interpreter 的 absolute path 写入其中。Jupyter Lab 如提示选择 kernel，请选择 `Chapter 2 ML (.venv)`。
 
 激活同一个 virtual environment 后，可从干净状态执行整本 notebook：
 
@@ -32,14 +35,16 @@ python -m jupyter nbconvert \
   --execute notebooks/chapter2_statistics_of_ml.ipynb \
   --output chapter2-local-check.ipynb \
   --output-dir /tmp \
+  --ExecutePreprocessor.kernel_name=chapter2-ml \
   --ExecutePreprocessor.timeout=600
 ```
 
-请先激活 `.venv`，并使用 `python -m jupyter`，确保 notebook kernel 解析到项目 interpreter。需要确认时可运行：
+请先激活 `.venv`，使用 `python -m jupyter` 启动项目安装的 Jupyter，并通过 `--ExecutePreprocessor.kernel_name=chapter2-ml` 明确选择上述 project kernel。需要确认 interpreter 和 kernelspec 时可运行：
 
 ```bash
 python --version
 python -c "import sys; print(sys.executable)"
+python -m jupyter kernelspec list
 ```
 
 ## 可复现性与数据
