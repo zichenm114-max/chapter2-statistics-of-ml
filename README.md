@@ -25,7 +25,7 @@ python -m ipykernel install --prefix "$VIRTUAL_ENV" --name chapter2-ml --display
 python -m jupyter lab notebooks/chapter2_statistics_of_ml.ipynb
 ```
 
-`ipykernel install` 会在当前 project venv 内创建独立 kernelspec，并把项目 `.venv` interpreter 的 absolute path 写入其中。Jupyter Lab 如提示选择 kernel，请选择 `Chapter 2 ML (.venv)`。
+`ipykernel install` 会在当前 project venv 内创建独立 kernelspec，并把项目 `.venv` interpreter 的 absolute path 写入其中。Notebook metadata 已选择 `chapter2-ml`；完成上述注册后，Jupyter Lab 会通过该 kernelspec 使用 project interpreter。打开 notebook 后请检查 kernel indicator：若显示的不是 `Chapter 2 ML (.venv)`，请切换到该 kernel。
 
 激活同一个 virtual environment 后，可从干净状态执行整本 notebook：
 
